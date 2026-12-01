@@ -56,7 +56,7 @@ def scan(rede):
         })
 
     devices.append({'IP': '192.168.3.166',
-                    'MAC': 'AA:FF:DD:EE:CC:XX'}) #Utilizada para teste
+                    'MAC': 'AA:FF:DD:EE:CC:XX'}) #Utilizada para teste, caso não queira utilizá-lá, comente com uma hashtag '#'
 
     return devices
 
@@ -90,14 +90,14 @@ def main():
     print(f'{lista_cores[3]}Escaneando rede local...\n{lista_cores[4]}')
     sleep(2)
 
-    new_devices = detect_notrust(found_devices)
+    new_devices = detect_notrust(found_devices) #Pega os dispositivos escaneados e verifica se eles estão na planilha de dispositivos confiáveis.
 
-    if new_devices:
+    if new_devices: #Caso seja verdadeiro (pelo menos um dispositivo encontrado) ele entrará nessa condição
         print(f"{lista_cores[3]}[!] Dispositivos não reconhecidos foram encontrados na rede:{lista_cores[4]}")
         for devs in new_devices:
             print(f"{lista_cores[0]}\t* {devs['IP']} - {devs['MAC']}{lista_cores[4]}")
         relatorio(new_devices)
-    else:
+    else: #Caso não encontre nenhum dispositivo, ele entrará nesta condição.
         print(f"{lista_cores[1]}[+] Nenhum dispositivo desconhecido encontrado.{lista_cores[4]}")
 
 
